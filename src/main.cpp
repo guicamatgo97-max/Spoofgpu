@@ -229,15 +229,29 @@ public:
     }
 
     void preAppSpecialize(AppSpecializeArgs *args) override {
+        // nice_name pode ser nulo (webview_zygote / app_zygote): nesse caso sai sem fazer nada
+        if (!args || !args->nice_name) {
+            api_->setOption(zygisk::DLCLOSE_MODULE_LIBRARY);
+            return;
+        }
         const char *nm = env_->GetStringUTFChars(args->nice_name, nullptr);
-        std::string proc = nm ? nm : "";
-        if (nm) env_->ReleaseStringUTFChars(args->nice_name, nm);
-        size_t c = proc.find(':');
-        std::string pkg = (c == std::string::npos) ? proc : proc.substr(0, c);
+        if (!nm) {
+            api_->setOption(zygisk::DLCLOSE_MODULE_LIBRARY);
+            return;
+        }
+        std::string proc = nm;
+        env_->ReleaseStringUTFChars(args->nice_name, nm);
+
+        // Processos auxiliares (webview, sandbox, isolados) nunca sao alvo
+        if (proc.find(':') != std::string::npos || proc.find("webview") != std::string::npos ||
+            proc.find("sandboxed_process") != std::string::npos) {
+            api_->setOption(zygisk::DLCLOSE_MODULE_LIBRARY);
+            return;
+        }
 
         load_config();
         for (auto &p : g_packages) {
-            if (p == pkg) enabled_ = true;
+            if (p == proc) enabled_ = true;
         }
         if (!enabled_) api_->setOption(zygisk::DLCLOSE_MODULE_LIBRARY);
     }
