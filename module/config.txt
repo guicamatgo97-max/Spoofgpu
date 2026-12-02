@@ -1,0 +1,10 @@
+# GPU Spoof - configuracao (edite e reinicie o app alvo; nao precisa reiniciar o aparelho)
+# Perfil: RedMagic 11 Pro (Snapdragon 8 Elite Gen 5 / Adreno 840)
+renderer=Adreno (TM) 840
+vendor=Qualcomm
+vkname=Adreno (TM) 840
+
+# Um package por linha
+package=com.activision.callofduty.shooter
+# CODM Garena (descomente se usar):
+# package=com.garena.game.codm

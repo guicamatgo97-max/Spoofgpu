@@ -1,0 +1,6 @@
+id=gpuspoof
+name=GPU Spoof (CODM)
+version=v1.0
+versionCode=1
+author=AnonymousFansub
+description=Spoofa a GPU (OpenGL ES + Vulkan) so para os apps listados em config.txt. Requer Zygisk Next.
